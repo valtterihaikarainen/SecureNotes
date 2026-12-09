@@ -102,8 +102,10 @@ AUTH_PASSWORD_VALIDATORS = []
 
 # ---------------------------------------------------------------------------
 # FLAW 5 - A09:2021 Security Logging and Monitoring Failures (part 1/2)
-# No security log is configured: failed logins, registrations and attempts to
-# access other users' notes leave no trace anywhere.
+# No security log is configured: failed and successful logins and new
+# registrations leave no trace anywhere.
+
+
 # FIX 5 (part 1/2): write security events to security.log (and the console).
 # LOGGING = {
 #     'version': 1,
