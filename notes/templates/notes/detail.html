@@ -1,0 +1,8 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<p><small>by {{ note.owner.username }}, {{ note.created|date:"Y-m-d H:i" }}</small></p>
+<pre>{{ note.body }}</pre>
+<form action="{% url 'note_delete' note.id %}" method="post">{% csrf_token %}<button>Delete</button></form>
+<p><a href="{% url 'index' %}">Back</a></p>
+{% endblock %}

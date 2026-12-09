@@ -1,0 +1,16 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>My private notes</h1>
+<form method="post">{% csrf_token %}
+  <label>Title <input name="title" maxlength="200" required></label>
+  <label>Note <textarea name="body" rows="4"></textarea></label>
+  <button>Save note</button>
+</form>
+<ul>
+  {% for note in notes %}
+    <li><a href="{% url 'note_detail' note.id %}">{{ note.title }}</a> <small>{{ note.created|date:"Y-m-d H:i" }}</small></li>
+  {% empty %}
+    <li>No notes yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

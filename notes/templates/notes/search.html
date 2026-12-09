@@ -1,0 +1,11 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h1>Search results for "{{ q }}"</h1>
+<ul>
+  {% for r in results %}
+    <li><a href="{% url 'note_detail' r.id %}">{{ r.title }}</a> &ndash; {{ r.body|truncatechars:80 }}</li>
+  {% empty %}
+    <li>Nothing found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
